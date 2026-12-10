@@ -5,6 +5,6 @@
   "description": "A throwaway repository that runs the CORTEX dependency check workflow once.",
   "dependencies": {
     "react": "^19.0.0",
-    "request": "2.88.2"
+    "ky": "^1.7.0"
   }
 }
