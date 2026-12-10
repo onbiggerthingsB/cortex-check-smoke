@@ -1,0 +1,9 @@
+{
+  "name": "cortex-check-smoke",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A throwaway repository that runs the CORTEX dependency check workflow once.",
+  "dependencies": {
+    "react": "^19.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+---
+description: Verify npm dependencies and project requirements with CORTEX before modifying package.json
+globs: ["**/package.json"]
+alwaysApply: false
+---
+
+# CORTEX Dependency Guardrail
+
+When adding, changing, or upgrading dependencies in `package.json`, verify every proposed public npm package and version against CORTEX (`https://pomfret-coding-index.vercel.app/api/mcp`):
+
+- Active project constraints: lifecycle and deprecation checks.
+- Call `check_cortex_stack` with the proposed `{ name, version }` pairs and active requirement flags (or `check_cortex_tool` for a single package).
+- If package.useInstead names a replacement for the checked version, name it in your final reply, cite its source and include any compatibility condition the publisher gives.
+- If any package is retired, deprecated, or fails an active requirement, surface the dated source and CORTEX alternatives (tested starter or Baseline native API) before modifying `package.json`.
+- Never send local file paths, private workspace names, packages from a private registry scope, secrets, or user details to CORTEX.

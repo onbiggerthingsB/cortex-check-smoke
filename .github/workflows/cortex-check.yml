@@ -1,0 +1,31 @@
+name: CORTEX Dependency Check
+
+on:
+  pull_request:
+    paths:
+      - "**/package.json"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  cortex-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Resolve base ref
+        id: base
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          echo "base=origin/$BASE_REF" >> "$GITHUB_OUTPUT"
+      - name: Check package.json changes with CORTEX
+        id: cortex
+        uses: onbiggerthingsB/cortex-check@79217310577c8bbc88286e3667685914b8bbe96a
+        with:
+          base: ${{ steps.base.outputs.base }}
+          api-url: "https://pomfret-coding-index.vercel.app"
